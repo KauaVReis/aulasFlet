@@ -105,7 +105,7 @@ function navigateTo(viewId) {
     if (viewId === 'room-selection-view') {
         const title = document.getElementById('room-selection-title');
         if (title) {
-            if (currentUserData?.email === 'elkaua1227@gmail.com') {
+            if (currentUserData?.email === 'elkaua1227@gmail.com' || currentUserData?.email === 'rafael.adriano2801@gmail.com') {
                 title.textContent = "Salas do Sistema";
             } else if (currentUserData?.role === 'professor') {
                 title.textContent = "Minhas Salas";
