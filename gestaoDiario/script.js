@@ -390,7 +390,7 @@ async function selectQuickRoom(roomId) {
 async function decideAndInitializeHome() {
     const isOwner = currentRoomData?.teacherId === currentUser.uid;
     const isAssistant = currentRoomData?.assistants?.includes(currentUser.uid);
-    const isMasterAdmin = currentUser.email === 'elkaua1227@gmail.com';
+    const isMasterAdmin = currentUser.email === 'elkaua1227@gmail.com' || currentUser.email === 'rafael.adriano2801@gmail.com';
 
     // Mostra/Oculta controles de Admin Master baseados no e-mail, independente da sala
     const adminControls = document.getElementById('admin-controls');
@@ -802,7 +802,7 @@ async function initializeTeacherHome(targetDateStr = null) {
         let allStudents = [];
         usersSnap.forEach(u => {
             const userData = u.data();
-            if (userData.email !== 'elkaua1227@gmail.com') allStudents.push(userData);
+            if (userData.email !== 'elkaua1227@gmail.com' || userData.email !== 'rafael.adriano2801@gmail.com') allStudents.push(userData);
         });
 
         // Suporte para alunos legados (sem roomId) na sala TDS-25
@@ -811,7 +811,7 @@ async function initializeTeacherHome(targetDateStr = null) {
             const legacyUsersSnap = await getDocs(qLegacyUsers);
             legacyUsersSnap.forEach(u => {
                 const userData = u.data();
-                if (!userData.roomId && userData.email !== 'elkaua1227@gmail.com') {
+                if (!userData.roomId && userData.email !== 'elkaua1227@gmail.com' || userData.email !== 'rafael.adriano2801@gmail.com') {
                     // Evita duplicatas se já estiver na lista (teoricamente não deveria estar)
                     if (!allStudents.find(s => s.uid === userData.uid)) {
                         allStudents.push(userData);
@@ -1641,7 +1641,7 @@ function renderAdminUsers(users) {
         const tr = document.createElement('tr');
         tr.className = "border-b border-primary/5 dark:border-white/5 hover:bg-surface-container-low dark:hover:bg-zinc-800 transition-colors";
 
-        const isMaster = u.email === 'elkaua1227@gmail.com';
+        const isMaster = u.email === 'elkaua1227@gmail.com' || u.email === 'rafael.adriano2801@gmail.com';
         const dateStr = u.createdAt ? new Date(u.createdAt).toLocaleDateString('pt-BR') : '-';
 
         tr.innerHTML = `
@@ -1817,7 +1817,7 @@ async function switchMode(mode) {
         initMural();
     } else {
         // Volta para a view de origem baseada no cargo
-        const isTeacher = currentRoomData?.teacherId === currentUser.uid || currentRoomData?.assistants?.includes(currentUser.uid) || currentUser.email === 'elkaua1227@gmail.com';
+        const isTeacher = currentRoomData?.teacherId === currentUser.uid || currentRoomData?.assistants?.includes(currentUser.uid) || currentUser.email === 'elkaua1227@gmail.com' || currentUser.email === 'rafael.adriano2801@gmail.com';
         navigateTo(isTeacher ? 'teacher-view' : 'student-view');
         updateTabUI('diario');
         // Para o listener do mural para economizar recursos
@@ -1849,7 +1849,7 @@ function updateTabUI(mode) {
 }
 
 async function initMural() {
-    const isTeacher = currentRoomData?.teacherId === currentUser.uid || currentRoomData?.assistants?.includes(currentUser.uid) || currentUser.email === 'elkaua1227@gmail.com';
+    const isTeacher = currentRoomData?.teacherId === currentUser.uid || currentRoomData?.assistants?.includes(currentUser.uid) || currentUser.email === 'elkaua1227@gmail.com' || currentUser.email === 'rafael.adriano2801@gmail.com';
     const creatorContainer = document.getElementById('post-creator-container');
 
     if (isTeacher) {
@@ -1978,7 +1978,7 @@ function renderPost(postId, data) {
                 <span class="text-xs font-black uppercase tracking-widest">Tutor IA</span>
             </button>
             
-            ${(currentUser.email === 'elkaua1227@gmail.com' || data.authorUid === currentUser.uid || currentRoomData?.teacherId === currentUser.uid) ? `
+            ${(currentUser.email === 'elkaua1227@gmail.com' || currentUser.email === 'rafael.adriano2801@gmail.com' || data.authorUid === currentUser.uid || currentRoomData?.teacherId === currentUser.uid) ? `
                 <button onclick="deletePost('${postId}')" class="ml-auto text-on-surface-variant/30 hover:text-error transition-all" title="Excluir Postagem">
                     <span class="material-symbols-outlined text-xl">delete</span>
                 </button>
